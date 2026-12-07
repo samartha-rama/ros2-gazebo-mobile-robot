@@ -5,7 +5,7 @@
 
     <!-- Main box body -->
     <link name="base_link">
-      <pose>0 0 0.16 0 0 0</pose>
+      <pose>0 0 0 0 0 0</pose>
       <inertial>
         <mass>3.0</mass>
         <inertia>
@@ -46,6 +46,7 @@
         </inertia>
       </inertial>
       <collision name="left_collision">
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
           <cylinder><radius>0.08</radius><length>0.04</length></cylinder>
         </geometry>
@@ -65,6 +66,8 @@
     </link>
 
     <joint name="left_wheel_joint" type="revolute">
+      <pose relative_to="base_link">0.12 0.18 -0.08 0 0 0</pose>
+      
       <parent>base_link</parent>
       <child>left_wheel</child>
       <axis>
@@ -86,6 +89,7 @@
         </inertia>
       </inertial>
       <collision name="right_collision">
+        <pose>0 0 0 1.5708 0 0</pose>
         <geometry>
           <cylinder><radius>0.08</radius><length>0.04</length></cylinder>
         </geometry>
@@ -105,6 +109,8 @@
     </link>
 
     <joint name="right_wheel_joint" type="revolute">
+      <pose relative_to="base_link">0.12 -0.18 -0.08 0 0 0</pose>
+      
       <parent>base_link</parent>
       <child>right_wheel</child>
       <axis>
@@ -135,6 +141,8 @@
     </link>
 
     <joint name="caster_joint" type="fixed">
+      <pose relative_to="base_link">-0.15 0 -0.12 0 0 0</pose>
+      
       <parent>base_link</parent>
       <child>caster_wheel</child>
     </joint>
